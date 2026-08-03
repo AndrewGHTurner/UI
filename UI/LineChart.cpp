@@ -32,8 +32,8 @@ void internal::LineChart::calcPositions() {
 	//for each subsequent label child set the position and text to be the axis numbers. Add new labels if needed
 	int childIndex = 1;
 	//x axis numbers first
-	int x = pixelsBetweenNumbers;
-	for (int xValue = getOrigin().x + margin + pixelsBetweenNumbers; xValue + pixelsBetweenNumbers < getOrigin().x + getSize().x; xValue += pixelsBetweenNumbers)
+	int xValue = pixelsBetweenNumbers;
+	for (int xPosition = getOrigin().x + margin; xPosition + pixelsBetweenNumbers < getOrigin().x + getSize().x; xPosition += pixelsBetweenNumbers)
 	{
 		if (childIndex >= children.size())
 		{
@@ -43,30 +43,33 @@ void internal::LineChart::calcPositions() {
 			children.push_back(move(newLabel));
 		}
 		Label* label = static_cast<Label*>(children[childIndex].get());
-		label->setText(std::to_string(x));
+		label->setText(std::to_string(xValue));
 		label->setSize(Vector2f(pixelsBetweenNumbers, margin - 5));
-		label->setOrigin(Vector2f(xValue - pixelsBetweenNumbers / 2, origin.y - margin + getSize().y + 5));
+		label->setOrigin(Vector2f(xPosition - pixelsBetweenNumbers / 2, origin.y - margin + getSize().y + 5));
 		childIndex++;
-		x += pixelsBetweenNumbers;
+		xValue += pixelsBetweenNumbers;
 	}
 	//y axis numbers next
-	int y = pixelsBetweenNumbers;
-	for (int yValue = getOrigin().y + pixelsBetweenNumbers; yValue + pixelsBetweenNumbers < getOrigin().y + getSize().y - margin; yValue += pixelsBetweenNumbers)
+	int yValue = 0;
+	float bottomY = origin.y - margin + getSize().y;
+
+	for (int yPosition = bottomY; yPosition > getOrigin().y + margin; yPosition -= pixelsBetweenNumbers)
 	{
 		if (childIndex >= children.size())
 		{
 			LabelPtr newLabel = ::Label(std::to_string(yValue));
 			newLabel->setColour(backgroundColour);
-			newLabel->setTextJustification(TextJustification::CENTER);
+			newLabel->setTextJustification(TextJustification::RIGHT);
 			children.push_back(move(newLabel));
 		}
 		Label* label = static_cast<Label*>(children[childIndex].get());
-		label->setText(std::to_string(y));
+		label->setText(std::to_string(yValue));
 		label->setSize(Vector2f(margin - 5, pixelsBetweenNumbers));
-		label->setOrigin(Vector2f(origin.x + 4, yValue));
+		label->setOrigin(Vector2f(origin.x + 4, yPosition));
 		childIndex++;
-		y += pixelsBetweenNumbers;
+		yValue += pixelsBetweenNumbers;
 	}
+
 	//remove any extra labels that are not needed
 	while (childIndex < children.size())
 	{
