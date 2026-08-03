@@ -13,12 +13,22 @@ namespace internal {
 		void calcPositions() override;
 		void preDraw() override;
 
+		LineChart& setYLow(float yLow);
+		LineChart& setYHigh(float yHigh);
+		LineChart& setXLow(float xLow);
+		LineChart& setXHigh(float xHigh);
+		LineChart& setTitle(string title);
+
 	private:
 		VertexArray lineVertices;
 		Color lineColour = Color::Red;
 		Color backgroundColour = Color::Black;
 		int margin = 70;
 		int pixelsBetweenNumbers = 60;
+		float yHigh = 100.0f;
+		float yLow = 0.0f;
+		float xHigh = 100.0f;
+		float xLow = 0.0f;
 	};
 
 }

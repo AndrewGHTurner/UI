@@ -25,6 +25,12 @@ public:
 
 		LineChartPtr lineChart = LineChart();
 
+		lineChart->setXHigh(4670)
+			.setXLow(300)
+			.setYHigh(90)
+			.setYLow(10)
+			.setTitle("this is a test chart");
+
 		mainContainer->add(move(lineChart), 90);
 
 

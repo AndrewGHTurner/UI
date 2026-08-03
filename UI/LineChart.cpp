@@ -32,13 +32,16 @@ void internal::LineChart::calcPositions() {
 	//for each subsequent label child set the position and text to be the axis numbers. Add new labels if needed
 	int childIndex = 1;
 	//x axis numbers first
-	int xValue = pixelsBetweenNumbers;
+	int xValue = xLow;
+	int nXlabels = (getSize().x - 2 * margin) / pixelsBetweenNumbers - 1;
+	float xValIncrement = (xHigh - xLow) / nXlabels;
+	int labelNumber = 0;
 	for (int xPosition = getOrigin().x + margin; xPosition + pixelsBetweenNumbers < getOrigin().x + getSize().x; xPosition += pixelsBetweenNumbers)
 	{
 		if (childIndex >= children.size())
 		{
 			LabelPtr newLabel = ::Label(std::to_string(xValue));
-			newLabel->setColour(backgroundColour);
+			newLabel->setColour(Color::Transparent);
 			newLabel->setTextJustification(TextJustification::CENTER);
 			children.push_back(move(newLabel));
 		}
@@ -47,18 +50,20 @@ void internal::LineChart::calcPositions() {
 		label->setSize(Vector2f(pixelsBetweenNumbers, margin - 5));
 		label->setOrigin(Vector2f(xPosition - pixelsBetweenNumbers / 2, origin.y - margin + getSize().y + 5));
 		childIndex++;
-		xValue += pixelsBetweenNumbers;
+		xValue += xValIncrement;
 	}
 	//y axis numbers next
-	int yValue = 0;
+	int yValue = yLow;
 	float bottomY = origin.y - margin + getSize().y;
-
+	int nYlabels = (bottomY - origin.y - margin) / pixelsBetweenNumbers - 1;
+	float yValIncrement = (yHigh - yLow) / nYlabels;
+	labelNumber = 0;
 	for (int yPosition = bottomY; yPosition > getOrigin().y + margin; yPosition -= pixelsBetweenNumbers)
 	{
 		if (childIndex >= children.size())
 		{
 			LabelPtr newLabel = ::Label(std::to_string(yValue));
-			newLabel->setColour(backgroundColour);
+			newLabel->setColour(Color::Transparent);
 			newLabel->setTextJustification(TextJustification::RIGHT);
 			children.push_back(move(newLabel));
 		}
@@ -67,7 +72,7 @@ void internal::LineChart::calcPositions() {
 		label->setSize(Vector2f(margin - 5, pixelsBetweenNumbers));
 		label->setOrigin(Vector2f(origin.x + 4, yPosition));
 		childIndex++;
-		yValue += pixelsBetweenNumbers;
+		yValue += yValIncrement;
 	}
 
 	//remove any extra labels that are not needed
@@ -101,4 +106,30 @@ void internal::LineChart::preDraw() {
 	RenderStates states;
 	states.blendMode = sf::BlendAlpha;
 	screenTexture->draw(lineVertices, states);
+}
+
+internal::LineChart& internal::LineChart::setYLow(float yLow) {
+	this->yLow = yLow;
+	return *this;
+}
+
+internal::LineChart& internal::LineChart::setYHigh(float yHigh) {
+	this->yHigh = yHigh;
+	return *this;
+}
+
+internal::LineChart& internal::LineChart::setXLow(float xLow) {
+	this->xLow = xLow;
+	return *this;
+}
+
+internal::LineChart& internal::LineChart::setXHigh(float xHigh) {
+	this->xHigh = xHigh;
+	return *this;
+}
+
+internal::LineChart& internal::LineChart::setTitle(string title) {
+	Label* titleLabel = static_cast<Label*>(children[0].get());
+	titleLabel->setText(title);
+	return *this;
 }
