@@ -4,8 +4,8 @@
 
 #include "Page.h"
 #include "UI.h"
-#include "HorizontalSplitter.h"
-#include "ColouredButton.h"
+#include "layouts/HorizontalSplitter.h"
+#include "widgets/ColouredButton.h"
 #include "PageSwitcher.h"
 #include "PageTypes.h"
 #include "ReservedArea.h"

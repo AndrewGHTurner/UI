@@ -5,7 +5,7 @@
 #include "Facade.h"
 #include "UI_DLL_Interface.h"
 #include "treeClasses/Branch.h"
-#include "LinearListFluent.h"
+#include "fluents/LinearListFluent.h"
 
 namespace internal {
 	class UI_API ProportionalSpacedList : public LinearListFluent<ProportionalSpacedList> {

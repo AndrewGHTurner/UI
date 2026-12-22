@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "ColouredButton.h"
+#include "widgets/ColouredButton.h"
 
 ColouredButton::ColouredButton(Color c)
 {

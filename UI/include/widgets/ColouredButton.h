@@ -1,7 +1,7 @@
 #ifndef COLOURED_BUTTON_H
 #define COLOURED_BUTTON_H
 
-#include "ColouredBox.h"
+#include "widgets/ColouredBox.h"
 #include "ui.h"
 #include "Facade.h"
 #include <memory>

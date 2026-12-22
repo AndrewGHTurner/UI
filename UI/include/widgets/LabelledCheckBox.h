@@ -1,7 +1,7 @@
 #ifndef LABELLED_CHECKBOX_H
 #define LABELLED_CHECKBOX_H
 
-#include "CheckBox.h"
+#include "widgets/CheckBox.h"
 #include "widgets/Label.h"
 
 namespace internal {

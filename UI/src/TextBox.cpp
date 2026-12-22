@@ -62,7 +62,6 @@ internal::TextBox::TextBox(string initialText)
 		}
 		};
 	UI::getInstance()->addMouseWheelLambda(scrollText, id);
-
 }
 
 internal::TextBox::TextBox(string initialText, bool isEditable)

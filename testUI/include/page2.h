@@ -1,9 +1,9 @@
 #include "Page.h"
 #include "PageSwitcher.h"
 #include "ProportionalSpacedList.h"
-#include "ColouredBox.h"
-#include "ColouredButton.h"
-#include "EvenList.h"
+#include "widgets/ColouredBox.h"
+#include "widgets/ColouredButton.h"
+#include "layouts/EvenList.h"
 #include "PageTypes.h"
 
 class Page2 : public Page {

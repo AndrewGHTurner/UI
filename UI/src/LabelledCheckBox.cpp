@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "LabelledCheckBox.h"
+#include "widgets/LabelledCheckBox.h"
 
 internal::LabelledCheckBox::LabelledCheckBox(string labelText) : Branch()
 {

@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "ProgressBar.h"
+#include "widgets/ProgressBar.h"
 
 internal::ProgressBar::ProgressBar()
 {

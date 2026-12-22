@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "UI_DLL_Interface.h"
 
-#include "InteractiveFluent.h"
+#include "fluents/InteractiveFluent.h"
 #include "ReservedArea.h"
 
 internal::ReservedArea::ReservedArea() 

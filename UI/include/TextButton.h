@@ -1,8 +1,8 @@
 #ifndef TEXT_BUTTON_H
 #define TEXT_BUTTON_H
 
-#include "LabelFluent.h"
-#include "InteractiveFluent.h"
+#include "fluents/LabelFluent.h"
+#include "fluents/InteractiveFluent.h"
 #include <functional>
 
 namespace internal{

@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Scroll.h"
+#include "layouts/Scroll.h"
 
 
 internal::Scroll::Scroll() : Branch() {
@@ -28,6 +28,7 @@ void internal::Scroll::postDraw() {
 void internal::Scroll::setLayout(unique_ptr<Branch> layout)
 {
 	layout->parentNode = this;
+	layout->notifyRecalcNeeded();
 	children.push_back(move(layout));
 	notifyRecalcNeeded();
 }

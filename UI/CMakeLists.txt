@@ -80,41 +80,49 @@ target_sources(UI
 
             include/CallbackLambdaHolders.h
             include/CallbackRegistry.h
-            include/CheckBox.h
-            include/ColouredBox.h
-            include/ColouredButton.h
+            
+            
+            
             include/EText.h
             include/ETextContainer.h
-            include/EvenList.h
+            
             include/EventType.h
             include/Facade.h
+
             include/layouts/HorizontalExpanderBar.h
-            include/HorizontalSplitter.h
+            include/layouts/EvenList.h
+            include/layouts/HorizontalSplitter.h
+            include/layouts/scroll.h
 
             include/widgets/ImageButton.h
             include/widgets/Label.h
+            include/widgets/ProgressBar.h
+            include/widgets/ColouredButton.h
+            include/widgets/CheckBox.h
+            include/widgets/ColouredBox.h
+            include/widgets/labelledCheckBox.h
 
             include/InputController.h
-            include/InteractiveFluent.h
-            
-            include/LabelFluent.h
+
+            include/fluents/InteractiveFluent.h
+            include/fluents/LinearListFluent.h
+            include/fluents/LabelFluent.h
+
             include/LabelGenerator.h
-            include/LabelledCheckBox.h
             
-            include/LinearListFluent.h
+            
             include/LineChart.h
             include/main.h
             include/Page.h
             include/PageSwitcher.h
             include/page_DLL_Interface.h
             include/pch.h
-            include/ProgressBar.h
+            
             include/Properties.h
             include/ProportionalSpacedList.h
             include/Proportioned.h
             include/ReservedArea.h
             include/resource.h
-            include/Scroll.h
             include/SizePolicy.h
             include/SplitterHandle.h
             include/StaticList.h

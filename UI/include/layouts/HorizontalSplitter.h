@@ -7,7 +7,7 @@
 #include "Proportioned.h"
 #include "SplitterHandle.h"
 #include <functional>
-#include "ColouredBox.h"
+#include "widgets/ColouredBox.h"
 
 namespace internal {
 	class UI_API HorizontalSplitter : public Branch, private Proportioned {

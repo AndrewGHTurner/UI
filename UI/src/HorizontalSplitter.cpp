@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "HorizontalSplitter.h"
+#include "layouts/HorizontalSplitter.h"
 #include "UI.h"
 #include <SFML/Window.hpp>
 
@@ -11,7 +11,8 @@ internal::HorizontalSplitter::HorizontalSplitter() : Branch() {
 
 void internal::HorizontalSplitter::add(unique_ptr<TreeNode> child, int proportion)
 {
-	
+	//child->parentNode = this;
+	//child->notifyRecalcNeeded();
 	if (children.size() == 0) {
 		this->add(move(child));
 	}
@@ -21,7 +22,7 @@ void internal::HorizontalSplitter::add(unique_ptr<TreeNode> child, int proportio
 		addHandle();
 		this->add(move(child));
 	}
-
+	
 	proportions.resize(children.size(), 0);//make sure that the proportions vector length matches the child vector length
 	proportions.back() = proportion;
 	totalProportion += proportion;

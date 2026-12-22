@@ -16,10 +16,10 @@ DESIGN CHOICES
 #include <tuple>
 //#include "main.h"
 #include "UI.h"
-#include "ColouredButton.h"
+#include "widgets/ColouredButton.h"
 #include "Page.h"
 #include "PageSwitcher.h"
-#include <EvenList.h>
+#include "layouts/EvenList.h"
 #include "page1.h"
 #include "page2.h"
 #include "Page3.h"

@@ -4,7 +4,7 @@
 #define MIN_WIDGET_HEIGHT 40.0
 #include "UI_DLL_Interface.h"
 #include "Facade.h"
-#include "LinearListFluent.h"
+#include "fluents/LinearListFluent.h"
 
 //PLAN FOR VERTICAL/HORIZONTAL SCROLLABLE LIST VIEW
 /*

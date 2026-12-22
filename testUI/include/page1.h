@@ -1,18 +1,18 @@
 #include "Page.h"  
-#include "ColouredButton.h"
+#include "widgets/ColouredButton.h"
 #include "widgets/ImageButton.h"
 #include "TextButton.h"
-#include "HorizontalSplitter.h"
+#include "layouts/HorizontalSplitter.h"
 #include <memory>  
 #include "PageSwitcher.h"
 #include "widgets/Label.h"
-#include "EvenList.h"
-#include "Scroll.h"
+#include "layouts/EvenList.h"
+#include "layouts/Scroll.h"
 #include "PageTypes.h"
 #include <functional>
-#include "CheckBox.h"
-#include "LabelledCheckBox.h"
-#include "ProgressBar.h"
+#include "widgets/CheckBox.h"
+#include "widgets/LabelledCheckBox.h"
+#include "widgets/ProgressBar.h"
 #include "StaticList.h"
 #include "ProportionalSpacedList.h"
 
@@ -54,8 +54,7 @@ public:
         ui->addLeftDown(print, j->id);//WOUDL NEED TO MAKE A FOX  
         
 
-        //create the scroll area  
-		ScrollPtr centerScroll = Scroll();
+
         EvenListPtr verticalScroll = EvenList();
         verticalScroll->setMargin(4); // Set the margin between elements in the scroll area       
         verticalScroll->setBackgroundColour(Color(63, 3, 153)); // Set the background colour of the scroll area
@@ -254,8 +253,7 @@ public:
         EvenListPtr vert = EvenList();//make_unique<Vertical>(Vector2f(0, 0), Vector2f(200, 200));
         vert->setChildSize(-1); // Let the EvenList calculate child size based on its own size
 
-        ScrollPtr scroll = Scroll();
-        scroll->setBackgroundColour(Color::Green);
+
 
         EvenListPtr vert2 = EvenList();
         vert2->setMargin(4); // Set the margin between elements in the vertical scroll area
@@ -277,7 +275,8 @@ public:
 		   vert2Height += 40; // Increment the height for each button added
        }
 	   vert2->setSize(Vector2f(200, vert2Height)); // Set the size of the vertical scroll area based on the number of buttons
-	   scroll->setLayout(move(vert2)); // Add the vertical scroll to the scroll area
+	   
+
 
 
 
@@ -304,6 +303,10 @@ public:
        s->add(btny3);
 
        vert->add(move(s)); // Add btny to the vertical scroll
+
+       ScrollPtr scroll = Scroll();
+       scroll->setBackgroundColour(Color::Green);
+       scroll->setLayout(move(vert2)); // Add the vertical scroll to the scroll area
 	   vert->add(move(scroll)); // Add the scroll area to the vertical scroll
 	   vert->setBackgroundColour(Color(100, 0, 100));
 	   
@@ -333,9 +336,13 @@ public:
        HorizontalSplitterPtr horizontalSplitter = HorizontalSplitter(ui->getOrigin(), ui->getSize());
        horizontalSplitter->add(move(vert), 30);  
 
-	   centerScroll->setLayout(move(verticalScroll));
-
+       //create the scroll area  
+       ScrollPtr centerScroll = Scroll();
+       //  centerScroll->setBackgroundColour(Color::Red);
+       centerScroll->setLayout(move(verticalScroll));
        horizontalSplitter->add(move(centerScroll), 50);
+
+
        horizontalSplitter->add(btna, 20);  
 	   mainLayour->add(move(horizontalSplitter), 90);
 

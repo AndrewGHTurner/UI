@@ -1,7 +1,7 @@
 #ifndef IMAGE_BUTTON_H
 #define IMAGE_BUTTON_H
 
-#include "InteractiveFluent.h"
+#include "fluents/InteractiveFluent.h"
 class Branch;
 
 namespace internal {

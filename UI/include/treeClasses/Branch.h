@@ -214,11 +214,11 @@ public:
 
 	void updateChildren()
 	{
+		calcPositions();
 		if (backgroundColour != Color::Transparent)
 		{
 			renderBackground();
 		}
-		calcPositions();
 		for (const unique_ptr<TreeNode>& child : children)
 		{
 			if (child->isRecalcNeeded())

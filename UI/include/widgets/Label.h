@@ -6,7 +6,7 @@
 #include "treeClasses/Leaf.h"
 #include "ETextContainer.h"
 #include "UI_DLL_Interface.h"
-#include "InteractiveFluent.h"
+#include "fluents/InteractiveFluent.h"
 
 namespace internal {
 	class UI_API Label : public InteractiveFluent<Label, ETextContainer>

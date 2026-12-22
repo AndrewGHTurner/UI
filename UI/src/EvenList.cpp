@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "EvenList.h"
+#include "layouts/EvenList.h"
 
 //PLAN FOR VERTICAL/HORIZONTAL SCROLLABLE LIST VIEW
 /*
@@ -72,7 +72,7 @@ void internal::EvenList::calcPositions()
 		}
 		if (pixelsPerWidget != -1)//set the size of the layout
 		{
-			this->size.y = (pixelsPerWidget * visibleChildren);
+			setSize(Vector2f(this->size.x, (pixelsPerWidget * visibleChildren)));
 		}
 
 	}
