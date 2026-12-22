@@ -1,19 +1,12 @@
-# Visual Studio files
-.vs/
-*.user
-*.suo
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
 
-# Build output
-bin/
-obj/
-
-# SFML DLLs or other binaries
-*.dll
-*.exe
-
-# Other temporary files
-*.log
-*.tlog
-x64/*
-x64/*
-*.obj
+/out/build/x64-Debug/CMakeFiles
+/out/build/x64-Debug
+/.vs/UI/CopilotIndices/17.12.38.29086
+/.vs/UI/FileContentIndex
+/.vs/UI/v17
+/.vs/slnx.sqlite
+/.vs/slnx.sqlite-journal
+/.vs/CMake Overview

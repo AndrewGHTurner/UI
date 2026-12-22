@@ -2,14 +2,8 @@
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
 ################################################################################
 
-/x64
-/.vs/UI/FileContentIndex
-/.vs/UI/v17
-/.vs/UI/CopilotIndices/17.12.38.29086
-/.vs/UI/copilot-chat/732fe5e6/sessions
-/TestUI/x64
+/.vs/UI_library/CopilotIndices/17.12.38.29086
+/.vs/UI_library/FileContentIndex
+/.vs/UI_library/v17
 /.vs
-/pdb
-/documentation/html
-/Doxyfile
-/enc_temp_folder/*
+/out/build/x64-Debug
